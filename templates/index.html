@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickNote — Capture Ideas Instantly</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Link to the CSS stylesheet in the static folder -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <!-- Import Lucide Icons for high-quality SVG vector icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Defer script execution to ensure DOM is fully loaded -->
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i data-lucide="edit-3"></i>
+                </div>
+                <h1>Quick<span>Note</span></h1>
+            </div>
+            
+            <!-- Dark Mode Toggle Button -->
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode">
+                <i data-lucide="sun" class="sun-icon"></i>
+                <i data-lucide="moon" class="moon-icon"></i>
+            </button>
+        </header>
+        
+        <!-- Main Content Area -->
+        <main class="app-main">
+            
+            <!-- Note Creator Section -->
+            <section class="creator-section">
+                <div class="creator-card">
+                    <div class="creator-header">
+                        <h2>Create a New Note</h2>
+                        <span class="char-count" id="char-counter">0 / 1000</span>
+                    </div>
+                    
+                    <form id="note-form" novalidate>
+                        <div class="textarea-wrapper">
+                            <textarea 
+                                id="note-content" 
+                                placeholder="What's on your mind? Type a quick note..." 
+                                maxlength="1000"
+                                required
+                            ></textarea>
+                            <div class="textarea-focus-border"></div>
+                        </div>
+                        
+                        <!-- Error feedback message area -->
+                        <div class="validation-message" id="validation-error">
+                            <i data-lucide="alert-circle"></i>
+                            <span id="error-text">Please enter some text.</span>
+                        </div>
+                        
+                        <div class="creator-actions">
+                            <button type="submit" id="save-btn" class="btn-primary">
+                                <i data-lucide="plus"></i>
+                                <span>Save Note</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            
+            <!-- Notes Display Section -->
+            <section class="notes-section">
+                <div class="notes-header">
+                    <h2>Your Notes <span class="notes-badge" id="notes-count">0</span></h2>
+                </div>
+                
+                <!-- Container where notes cards will be dynamically prepended by script.js -->
+                <div class="notes-grid" id="notes-container">
+                    <!-- Loading Skeleton (visible before JS fetches notes) -->
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+                
+                <!-- Empty State (initially hidden, shown if notes length is 0) -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <div class="empty-icon-wrapper">
+                        <i data-lucide="sticky-note"></i>
+                    </div>
+                    <h3>No notes found</h3>
+                    <p>Your dashboard is empty. Write your first quick note above to save your ideas!</p>
+                </div>
+            </section>
+            
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer-text">
+            <p>QuickNote &copy; 2026. Built with Flask, SQLite, and Vanilla JS.</p>
+        </footer>
+    </div>
+    
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+</body>
+</html>
